@@ -780,21 +780,21 @@ INT_PTR CALLBACK ConfigDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lP
             int wmId = LOWORD(wParam);
             if (wmId == IDOK)
             {
-                int checked = GetCheckedRadioButton(hDlg, IDC_COLOR_GREEN, IDC_COLOR_BLACK);
-                switch (checked)
+                if (IsDlgButtonChecked(hDlg, IDC_COLOR_GREEN) == BST_CHECKED)
                 {
-                case IDC_COLOR_GREEN:
                     g_bgColor = RGB(0, 128, 0);
-                    break;
-                case IDC_COLOR_BLUE:
+                }
+                else if (IsDlgButtonChecked(hDlg, IDC_COLOR_BLUE) == BST_CHECKED)
+                {
                     g_bgColor = RGB(0, 0, 200);
-                    break;
-                case IDC_COLOR_RED:
+                }
+                else if (IsDlgButtonChecked(hDlg, IDC_COLOR_RED) == BST_CHECKED)
+                {
                     g_bgColor = RGB(180, 0, 0);
-                    break;
-                case IDC_COLOR_BLACK:
+                }
+                else if (IsDlgButtonChecked(hDlg, IDC_COLOR_BLACK) == BST_CHECKED)
+                {
                     g_bgColor = RGB(0, 0, 0);
-                    break;
                 }
                 EndDialog(hDlg, IDOK);
                 return (INT_PTR)TRUE;
