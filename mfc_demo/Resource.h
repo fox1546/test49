@@ -13,6 +13,14 @@
 #define IDI_SMALL				108
 #define IDC_MFCDEMO			109
 #define IDC_MYICON				2
+#define IDM_MENU_START          32771
+#define IDM_MENU_CONFIG         32772
+#define IDD_CONFIG_DIALOG       129
+#define IDC_COLOR_GREEN         1000
+#define IDC_COLOR_BLUE          1001
+#define IDC_COLOR_RED           1002
+#define IDC_COLOR_BLACK         1003
+#define IDC_COLOR_CUSTOM        1004
 #ifndef IDC_STATIC
 #define IDC_STATIC				-1
 #endif
@@ -22,9 +30,9 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 
 #define _APS_NO_MFC					130
-#define _APS_NEXT_RESOURCE_VALUE	129
-#define _APS_NEXT_COMMAND_VALUE		32771
-#define _APS_NEXT_CONTROL_VALUE		1000
+#define _APS_NEXT_RESOURCE_VALUE	130
+#define _APS_NEXT_COMMAND_VALUE		32773
+#define _APS_NEXT_CONTROL_VALUE		1005
 #define _APS_NEXT_SYMED_VALUE		110
 #endif
 #endif
