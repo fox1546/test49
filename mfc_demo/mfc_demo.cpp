@@ -549,16 +549,34 @@ void ProcessAITurn(HWND hWnd)
             aiPlay = ai.PlayCards(lastCombo);
         }
 
+        bool actionTaken = false;
         if (aiPlay.IsValid())
         {
-            g_game.PlayCards(current, aiPlay);
+            actionTaken = g_game.PlayCards(current, aiPlay);
         }
         else
         {
             if (g_game.GetLastComboPlayer() != current && g_game.GetLastComboPlayer() != -1)
             {
-                g_game.Pass(current);
+                actionTaken = g_game.Pass(current);
             }
+            else
+            {
+                CardCombo aiPlayFirst = ai.PlayFirstCard();
+                if (aiPlayFirst.IsValid())
+                {
+                    actionTaken = g_game.PlayCards(current, aiPlayFirst);
+                }
+                if (!actionTaken)
+                {
+                    actionTaken = g_game.Pass(current);
+                }
+            }
+        }
+
+        if (!actionTaken && g_game.GetPhase() == PHASE_PLAYING)
+        {
+            g_game.Pass(current);
         }
     }
 
